@@ -107,5 +107,22 @@
     "format": "text",
     "code": "input.ces",
     "data": []
+  },
+  { "id": "golf",
+    "name": "Golf on the console (Plus)",
+    "plus": true,
+    "format": "text",
+    "code": "golf.ces",
+    "data": [
+      "79",
+      "94",
+      "60",
+      "62",
+      "124",
+      "35",
+      "111",
+      "32",
+      "-1"
+    ]
   }
 ]
