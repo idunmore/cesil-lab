@@ -30,6 +30,8 @@ Open `out/cesil-lab.html` or `out/cesil-lab.minified.html` (after building) or `
 
 Source files are in `src/`: `cesil-lab.html`, `cesil-lab.css` and `cesil-lab.js`.  The CESIL engine (parser, instruction registry and virtual machine) is the first section of `cesil-lab.js` and has no browser dependencies.
 
+### Adding New Instructions
+
 To add a new instruction, add one `defineInstruction()` call:
 
 ```js
