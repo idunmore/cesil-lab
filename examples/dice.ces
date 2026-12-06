@@ -1,0 +1,13 @@
+* ROLL A SIX-SIDED DIE TEN TIMES
+        LOAD    10
+LOOP    STORE   COUNT
+        RANDOM  5
+        INC
+        OUT
+        PRINT   " "
+        LOAD    COUNT
+        DEC
+        JIZERO  DONE
+        JUMP    LOOP
+DONE    LINE
+        HALT

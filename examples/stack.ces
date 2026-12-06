@@ -1,0 +1,21 @@
+* PUSH 1 TO 5 ONTO THE STACK, THEN
+* POP THEM OFF IN REVERSE ORDER
+        LOAD    0
+        STORE   COUNT
+STACK   LOAD    COUNT
+        INC
+        STORE   COUNT
+        PUSH
+        SUBTRACT 5
+        JINEG   STACK
+        LOAD    5
+        STORE   COUNT
+UNSTK   POP
+        OUT
+        LINE
+        LOAD    COUNT
+        DEC
+        STORE   COUNT
+        JIZERO  DONE
+        JUMP    UNSTK
+DONE    HALT

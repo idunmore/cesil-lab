@@ -1,0 +1,14 @@
+* DOUBLE NUMBERS TYPED AT THE CONSOLE;
+* ENTER 0 TO STOP
+LOOP    PRINT   "ENTER A NUMBER (0 TO STOP): "
+        INPUTN
+        JIZERO  DONE
+        STORE   N
+        PRINT   "DOUBLED IS "
+        ADD     N
+        OUT
+        LINE
+        JUMP    LOOP
+DONE    PRINT   "BYE"
+        LINE
+        HALT

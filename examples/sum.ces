@@ -1,0 +1,14 @@
+* ADD UP THE DATA VALUES UNTIL A
+* NEGATIVE VALUE IS READ
+        LOAD    0
+        STORE   TOTAL
+LOOP    IN
+        JINEG   DONE
+        ADD     TOTAL
+        STORE   TOTAL
+        JUMP    LOOP
+DONE    PRINT   "THE TOTAL IS "
+        LOAD    TOTAL
+        OUT
+        LINE
+        HALT

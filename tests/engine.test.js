@@ -365,6 +365,13 @@ for (const example of lab.EXAMPLES) {
   });
 }
 
+test('EXAMPLES in cesil-lab.js match examples/ (run ./update_examples.sh)', () => {
+  const { execFileSync } = require('node:child_process');
+  const path = require('node:path');
+  const script = path.join(__dirname, '..', 'update_examples.sh');
+  assert.doesNotThrow(() => execFileSync(script, ['--check'], { stdio: 'pipe' }));
+});
+
 test('the CARD example does not parse in TEXT format', () => {
   const card = lab.EXAMPLES.find((e) => e.id === 'card');
   assert.ok(diagnosticsFor(card.code, { format: 'text' }).length > 0);

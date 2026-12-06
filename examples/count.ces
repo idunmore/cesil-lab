@@ -1,0 +1,11 @@
+* COUNT FROM 1 TO 10
+        LOAD    1
+LOOP    STORE   N
+        OUT
+        LINE
+        SUBTRACT 10
+        JIZERO  DONE
+        LOAD    N
+        ADD     1
+        JUMP    LOOP
+DONE    HALT

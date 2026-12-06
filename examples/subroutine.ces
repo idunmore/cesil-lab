@@ -1,0 +1,18 @@
+* CALL A SUBROUTINE WITH JUMPSR; IT
+* RETURNS TO THE NEXT INSTRUCTION
+        LOAD    3
+        JUMPSR  SQUARE
+        LOAD    12
+        JUMPSR  SQUARE
+        LOAD    -5
+        JUMPSR  SQUARE
+        HALT
+* PRINT THE ACCUMULATOR AND ITS SQUARE
+SQUARE  STORE   N
+        PRINT   "THE SQUARE OF "
+        OUT
+        PRINT   " IS "
+        MULTIPLY N
+        OUT
+        LINE
+        RETURN

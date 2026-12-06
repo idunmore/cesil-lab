@@ -1,0 +1,26 @@
+* INTEGER DIVISION: QUOTIENT AND REMAINDER
+* DATA: PAIRS OF NUMBERS (DIVIDEND, DIVISOR)
+* ENDING WITH A ZERO DIVIDEND
+LOOP    IN
+        JIZERO  DONE
+        STORE   A
+        IN
+        STORE   B
+        LOAD    A
+        OUT
+        PRINT   " / "
+        LOAD    B
+        OUT
+        PRINT   " = "
+        LOAD    A
+        DIVIDE  B
+        OUT
+        PRINT   " REMAINDER "
+        MULTIPLY B
+        STORE   P
+        LOAD    A
+        SUBTRACT P
+        OUT
+        LINE
+        JUMP    LOOP
+DONE    HALT

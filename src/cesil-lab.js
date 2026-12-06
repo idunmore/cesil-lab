@@ -853,6 +853,7 @@ function formatTrace(record, plus) {
 // 2. EXAMPLES
 // ===========================================================================
 
+// BEGIN GENERATED EXAMPLES: edit examples/ and run ./update_examples.sh
 const EXAMPLES = [
   {
     id: 'hello', name: 'Hello, World', plus: false, format: 'text',
@@ -1123,6 +1124,7 @@ const EXAMPLES = [
   code: example.code.join('\n'),
   data: example.data.join('\n'),
 }));
+// END GENERATED EXAMPLES
 
 const DEFAULT_EXAMPLE = 'count';
 

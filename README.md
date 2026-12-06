@@ -36,6 +36,23 @@ defineInstruction('MODULO', OpType.LITERAL_VAR, true,
 
 The parser, syntax highlighting and instruction reference pick it up automatically.
 
+### Examples
+
+The built-in examples are written as plain CESIL files in `examples/`, one `.ces` file per program.  `examples/examples.json` lists them in menu order:
+
+```json
+{ "id": "sum", "name": "Sum DATA values", "plus": false, "format": "text",
+  "code": "sum.ces", "data": ["12", "7", "30", "5", "-1"] }
+```
+
+`plus` turns on Plus mode, `format` is `text` or `card`, `code` names the `.ces` file and `data` holds the lines of the DATA area.  At runtime the examples are embedded in `cesil-lab.js`.  After changing anything in `examples/`, regenerate that section with:
+
+    ./update_examples.sh
+
+`build.sh` runs this automatically, and `npm test` fails if `cesil-lab.js` is out of date.
+
+### Building and testing
+
 Build the single-file page (written to `out/cesil-lab.html`):
 
     ./build.sh

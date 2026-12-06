@@ -9,6 +9,9 @@
 #   <script src="cesil-lab.js"></script>
 #
 # Each is replaced by an inline <style> or <script> block.
+#
+# The EXAMPLES section of cesil-lab.js is first regenerated from examples/
+# by update_examples.sh.
 
 set -euo pipefail
 
@@ -31,6 +34,9 @@ fail() {
 for file in "$HTML" "$CSS" "$JS"; do
   [[ -f "$file" ]] || fail "missing $file"
 done
+
+# Regenerate the EXAMPLES section of cesil-lab.js from examples/.
+"$ROOT/update_examples.sh" || fail "update_examples.sh failed"
 
 grep -qF "$CSS_TAG" "$HTML" || fail "stylesheet tag not found in $HTML: $CSS_TAG"
 grep -qF "$JS_TAG" "$HTML" || fail "script tag not found in $HTML: $JS_TAG"

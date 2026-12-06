@@ -1,0 +1,4 @@
+* HELLO WORLD
+        PRINT   "HELLO, WORLD!"
+        LINE
+        HALT

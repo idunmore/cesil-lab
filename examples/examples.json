@@ -1,0 +1,111 @@
+[
+  {
+    "id": "hello",
+    "name": "Hello, World",
+    "plus": false,
+    "format": "text",
+    "code": "hello.ces",
+    "data": []
+  },
+  {
+    "id": "count",
+    "name": "Count to 10",
+    "plus": false,
+    "format": "text",
+    "code": "count.ces",
+    "data": []
+  },
+  {
+    "id": "sum",
+    "name": "Sum DATA values",
+    "plus": false,
+    "format": "text",
+    "code": "sum.ces",
+    "data": [
+      "12",
+      "7",
+      "30",
+      "5",
+      "-1"
+    ]
+  },
+  {
+    "id": "times",
+    "name": "Multiplication table",
+    "plus": false,
+    "format": "text",
+    "code": "times.ces",
+    "data": [
+      "7"
+    ]
+  },
+  {
+    "id": "divide",
+    "name": "Quotient and remainder",
+    "plus": false,
+    "format": "text",
+    "code": "divide.ces",
+    "data": [
+      "17 5",
+      "100 7",
+      "-17 5",
+      "0"
+    ]
+  },
+  {
+    "id": "card",
+    "name": "Countdown (CARD format)",
+    "plus": false,
+    "format": "card",
+    "code": "card.ces",
+    "data": []
+  },
+  {
+    "id": "stack",
+    "name": "Stack (Plus)",
+    "plus": true,
+    "format": "text",
+    "code": "stack.ces",
+    "data": []
+  },
+  {
+    "id": "subroutine",
+    "name": "Subroutines (Plus)",
+    "plus": true,
+    "format": "text",
+    "code": "subroutine.ces",
+    "data": []
+  },
+  {
+    "id": "fizzbuzz",
+    "name": "FizzBuzz (Plus)",
+    "plus": true,
+    "format": "text",
+    "code": "fizzbuzz.ces",
+    "data": []
+  },
+  {
+    "id": "alphabet",
+    "name": "Alphabet with OUTCHAR (Plus)",
+    "plus": true,
+    "format": "text",
+    "code": "alphabet.ces",
+    "data": []
+  },
+  {
+    "id": "dice",
+    "name": "Dice rolls with RANDOM (Plus)",
+    "plus": true,
+    "format": "text",
+    "code": "dice.ces",
+    "data": []
+  },
+  {
+    "id": "input",
+    "name": "Console input with INPUTN (Plus)",
+    "plus": true,
+    "format": "text",
+    "code": "input.ces",
+    "data": []
+  }
+]

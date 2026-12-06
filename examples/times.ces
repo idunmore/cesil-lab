@@ -1,0 +1,21 @@
+* MULTIPLICATION TABLE FOR THE NUMBER
+* IN THE DATA SECTION
+        IN
+        STORE   T
+        LOAD    1
+LOOP    STORE   N
+        OUT
+        PRINT   " X "
+        LOAD    T
+        OUT
+        PRINT   " = "
+        MULTIPLY N
+        OUT
+        LINE
+        LOAD    N
+        ADD     1
+        SUBTRACT 13
+        JIZERO  DONE
+        ADD     13
+        JUMP    LOOP
+DONE    HALT

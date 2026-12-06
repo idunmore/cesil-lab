@@ -1,0 +1,11 @@
+* PRINT A TO Z USING ASCII CODES 65-90
+        LOAD    65
+LOOP    OUTCHAR
+        INC
+        STORE   C
+        SUBTRACT 91
+        JIZERO  DONE
+        LOAD    C
+        JUMP    LOOP
+DONE    LINE
+        HALT

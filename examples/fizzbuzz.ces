@@ -1,0 +1,27 @@
+* FIZZBUZZ FROM 1 TO 15 USING MODULO
+        LOAD    1
+        STORE   N
+LOOP    LOAD    N
+        MODULO  15
+        JIZERO  FB
+        LOAD    N
+        MODULO  3
+        JIZERO  F
+        LOAD    N
+        MODULO  5
+        JIZERO  B
+        LOAD    N
+        OUT
+        JUMP    NEXT
+FB      PRINT   "FIZZBUZZ"
+        JUMP    NEXT
+F       PRINT   "FIZZ"
+        JUMP    NEXT
+B       PRINT   "BUZZ"
+NEXT    LINE
+        LOAD    N
+        INC
+        STORE   N
+        SUBTRACT 16
+        JINEG   LOOP
+        HALT
