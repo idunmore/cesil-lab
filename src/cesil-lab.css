@@ -348,7 +348,10 @@ select.control { padding-right: 8px; }
   min-height: 26px;
 }
 .panel-header .hint { font-size: 12px; color: var(--muted); }
-.panel-header .control { margin-left: auto; }
+.panel-header > .control,
+.panel-actions { margin-left: auto; }
+.panel-actions { display: flex; align-items: center; gap: 12px; }
+.switch.small { font-size: 12px; gap: 6px; }
 
 .program-panel,
 .data-panel { display: flex; flex-direction: column; align-self: stretch; }
@@ -715,22 +718,23 @@ body.plus-mode .plus-only { display: flex; }
 }
 
 /* ---------------------------------------------------------------------------
-   Console: resizable, at most 80 columns x 24 lines
+   Console: by default fills the available width and is 24 lines high
+   (vertically resizable).  With .fixed-size it is at most 80 x 24 characters
+   and resizable in both directions.
    ------------------------------------------------------------------------- */
 
 .console {
   --console-max-w: calc(var(--console-cols) * 1ch + 2 * var(--console-pad-x) + var(--scrollbar) + 2px);
   --console-max-h: calc(var(--console-rows) * var(--code-lh) + 2 * var(--console-pad-y) + 2px);
   display: block;
-  width: var(--console-max-w);
+  width: 100%;
   height: var(--console-max-h);
-  max-width: min(100%, var(--console-max-w));
-  max-height: var(--console-max-h);
+  max-width: 100%;
   min-width: min(100%, 24ch);
   min-height: calc(3 * var(--code-lh) + 2 * var(--console-pad-y));
   padding: var(--console-pad-y) var(--console-pad-x);
   overflow: auto;
-  resize: both;
+  resize: vertical;
   white-space: pre;
   font-family: var(--font-mono);
   font-size: var(--code-size);
@@ -739,6 +743,12 @@ body.plus-mode .plus-only { display: flex; }
   background: var(--console-bg);
   border: 1px solid var(--border);
   border-radius: 6px;
+}
+.console.fixed-size {
+  width: var(--console-max-w);
+  max-width: min(100%, var(--console-max-w));
+  max-height: var(--console-max-h);
+  resize: both;
 }
 .console .sys { color: var(--console-sys); font-style: italic; }
 .console .err { color: var(--error); font-weight: 600; }

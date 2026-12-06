@@ -1232,6 +1232,7 @@ class CesilLab {
       theme: null,
       speed: DEFAULT_SPEED_INDEX,
       trace: false,
+      consoleFixed: false,
     };
     this.breakpoints = new Set();
     this.session = 'idle'; // idle | running | paused | waiting | done
@@ -1294,6 +1295,7 @@ class CesilLab {
       console: $('console'),
       consoleText: $('console-text'),
       consoleInput: $('console-input'),
+      consoleFixed: $('console-fixed'),
       btnClearConsole: $('btn-clear-console'),
       traceEnabled: $('trace-enabled'),
       traceOutput: $('trace-output'),
@@ -1351,6 +1353,7 @@ class CesilLab {
         theme: saved.theme === 'light' || saved.theme === 'dark' ? saved.theme : null,
         speed: Number.isInteger(saved.speed) && saved.speed >= 0 && saved.speed < SPEEDS.length ? saved.speed : DEFAULT_SPEED_INDEX,
         trace: Boolean(saved.trace),
+        consoleFixed: Boolean(saved.consoleFixed),
       });
       if (Array.isArray(saved.breakpoints)) this.breakpoints = new Set(saved.breakpoints.filter(Number.isInteger));
       if (typeof saved.fileName === 'string') this.fileName = saved.fileName;
@@ -1385,7 +1388,7 @@ class CesilLab {
   }
 
   applySettings() {
-    const { plus, format, theme, speed, trace } = this.settings;
+    const { plus, format, theme, speed, trace, consoleFixed } = this.settings;
     this.doc.documentElement.dataset.theme = theme;
     this.el.btnTheme.textContent = theme === 'dark' ? '☀' : '☾';
     this.el.btnTheme.title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
@@ -1395,6 +1398,8 @@ class CesilLab {
     this.el.speed.value = String(speed);
     this.el.speedLabel.textContent = SPEEDS[speed] === Infinity ? 'Max' : `${SPEEDS[speed]}/s`;
     this.el.traceEnabled.checked = trace;
+    this.el.consoleFixed.checked = consoleFixed;
+    this.el.console.classList.toggle('fixed-size', consoleFixed);
     this.doc.body.classList.toggle('plus-mode', plus);
   }
 
@@ -1464,6 +1469,14 @@ class CesilLab {
       this.console.clear();
       this.console.render();
       if (this.session === 'waiting') this.showInput();
+    });
+    el.consoleFixed.addEventListener('change', () => {
+      this.settings.consoleFixed = el.consoleFixed.checked;
+      // Return to the mode's default size, discarding any manual resize.
+      el.console.style.width = '';
+      el.console.style.height = '';
+      this.applySettings();
+      this.save();
     });
     el.console.addEventListener('click', () => {
       if (this.session === 'waiting') el.consoleInput.focus();

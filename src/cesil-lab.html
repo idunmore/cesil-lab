@@ -135,8 +135,14 @@
     <section class="panel console-panel" aria-labelledby="console-title">
       <div class="panel-header">
         <h2 id="console-title">Console</h2>
-        <span class="hint">80 × 24</span>
-        <button id="btn-clear-console" class="control small" type="button">Clear</button>
+        <div class="panel-actions">
+          <label class="switch small" title="Fixed 80 × 24 character console (otherwise it fills the available width)">
+            <input id="console-fixed" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>80 × 24</span>
+          </label>
+          <button id="btn-clear-console" class="control small" type="button">Clear</button>
+        </div>
       </div>
       <div id="console" class="console" tabindex="0" aria-label="Program output"><span id="console-text"></span><input id="console-input" class="console-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Console input (integer)" hidden></div>
     </section>
