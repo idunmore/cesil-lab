@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write, run and explore CESIL programs in a browser">
+  <title>CESIL Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cesil-lab.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">C</span>
+      <span class="brand-name">CESIL Lab</span>
+    </div>
+    <div class="header-controls">
+      <select id="example-select" class="control" aria-label="Load an example program">
+        <option value="">Examples…</option>
+      </select>
+      <button id="btn-new" class="control" type="button" title="Start a new, empty program">New</button>
+      <button id="btn-open" class="control" type="button" title="Open a .ces program file">Open…</button>
+      <input id="file-input" type="file" accept=".ces,.txt,text/plain" hidden>
+      <button id="btn-save" class="control" type="button" title="Download the program and data as a .ces file">Save</button>
+      <div class="segmented" role="group" aria-label="Source format">
+        <button id="fmt-text" type="button" aria-pressed="true" title="TEXT format: fields separated by spaces">TEXT</button>
+        <button id="fmt-card" type="button" aria-pressed="false" title="CARD format: fixed columns (label 1-8, instruction 9-16, operand 17+)">CARD</button>
+      </div>
+      <label class="switch" title="Enable the CESIL &quot;Plus&quot; extension instructions">
+        <input id="plus-toggle" type="checkbox">
+        <span class="switch-track" aria-hidden="true"></span>
+        <span>Plus</span>
+      </label>
+      <button id="btn-theme" class="control icon" type="button" aria-label="Toggle light/dark theme">☾</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button id="btn-run" class="control primary" type="button" title="Run or continue (F5, Ctrl/⌘+Enter)">
+      <span aria-hidden="true">▶</span> <span class="label">Run</span>
+    </button>
+    <button id="btn-pause" class="control" type="button" title="Pause (F6)">
+      <span aria-hidden="true">❚❚</span> Pause
+    </button>
+    <button id="btn-step" class="control" type="button" title="Execute one instruction (F10, Ctrl/⌘+Shift+Enter)">
+      <span aria-hidden="true">⤼</span> Step
+    </button>
+    <button id="btn-stop" class="control" type="button" title="Stop and reset (Shift+F5)">
+      <span aria-hidden="true">■</span> Stop
+    </button>
+    <label class="speed" title="Run speed (instructions per second)">
+      <span>Speed</span>
+      <input id="speed" type="range" min="0" max="10" step="1" value="5">
+      <output id="speed-label" for="speed">50/s</output>
+    </label>
+    <span id="status" class="status" data-kind="idle" role="status" aria-live="polite">Ready</span>
+  </div>
+
+  <main class="workspace">
+    <section class="panel program-panel" aria-labelledby="program-title">
+      <div class="panel-header">
+        <h2 id="program-title">Program</h2>
+        <span class="hint">Tab aligns columns · click a line number to set a breakpoint</span>
+      </div>
+      <div class="editor">
+        <div class="ruler" aria-hidden="true">
+          <div class="ruler-gutter"></div>
+          <div class="ruler-cols"><div id="ruler-inner" class="ruler-inner">LABEL   INSTR.  OPERAND</div></div>
+        </div>
+        <div class="editor-body">
+          <div class="gutter"><div id="gutter-inner" class="gutter-inner"></div></div>
+          <div class="code-area">
+            <div class="highlight" aria-hidden="true"><div id="highlight-inner" class="hl-inner"></div></div>
+            <textarea id="code" class="code" wrap="off" spellcheck="false" autocomplete="off"
+              autocorrect="off" autocapitalize="characters" aria-label="CESIL program source"></textarea>
+          </div>
+        </div>
+      </div>
+      <ul id="diagnostics" class="diagnostics" hidden></ul>
+    </section>
+
+    <section class="panel data-panel" aria-labelledby="data-title">
+      <div class="panel-header">
+        <h2 id="data-title">Data</h2>
+        <span class="hint">Integers for IN</span>
+      </div>
+      <textarea id="data" class="data" wrap="off" spellcheck="false" autocomplete="off"
+        aria-label="DATA values, separated by spaces or new lines"></textarea>
+      <ul id="data-diagnostics" class="diagnostics" hidden></ul>
+    </section>
+
+    <section class="panel state-panel" aria-labelledby="state-title">
+      <div class="panel-header">
+        <h2 id="state-title">State</h2>
+      </div>
+      <div class="state-body">
+        <div class="acc-box">
+          <div class="state-label">Accumulator</div>
+          <div id="st-acc" class="acc-value">0</div>
+          <div class="flags">
+            <span id="flag-zero" class="flag on">ZERO</span>
+            <span id="flag-neg" class="flag">NEG</span>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Next</dt><dd id="st-next" class="mono">—</dd>
+          <dt>Steps</dt><dd id="st-steps" class="mono">0</dd>
+          <dt>Data read</dt><dd id="st-dataptr" class="mono">0 of 0</dd>
+        </dl>
+        <div class="state-section">
+          <div class="state-label">Data values</div>
+          <div id="st-data" class="chips"></div>
+        </div>
+        <div class="state-section">
+          <div class="state-label">Variables</div>
+          <table class="vars">
+            <tbody id="st-vars"></tbody>
+          </table>
+        </div>
+        <div id="plus-state" class="plus-only">
+          <div class="state-section">
+            <div class="state-label">Stack <span class="badge">Plus</span></div>
+            <ol id="st-stack" class="stack"></ol>
+          </div>
+          <div class="state-section">
+            <div class="state-label">Subroutine calls <span class="badge">Plus</span></div>
+            <ol id="st-calls" class="stack calls"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel console-panel" aria-labelledby="console-title">
+      <div class="panel-header">
+        <h2 id="console-title">Console</h2>
+        <span class="hint">80 × 24</span>
+        <button id="btn-clear-console" class="control small" type="button">Clear</button>
+      </div>
+      <div id="console" class="console" tabindex="0" aria-label="Program output"><span id="console-text"></span><input id="console-input" class="console-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Console input (integer)" hidden></div>
+    </section>
+
+    <details class="panel trace-panel">
+      <summary><h2>Trace</h2></summary>
+      <div class="trace-controls">
+        <label class="checkbox"><input id="trace-enabled" type="checkbox"> Record each step while running</label>
+        <button id="btn-clear-trace" class="control small" type="button">Clear</button>
+      </div>
+      <pre id="trace-output" class="trace-output"></pre>
+    </details>
+
+    <details class="panel reference-panel">
+      <summary><h2>Instruction reference</h2></summary>
+      <div class="reference-wrap">
+        <table class="reference">
+          <thead><tr><th>Instruction</th><th>Operand</th><th>Description</th></tr></thead>
+          <tbody id="reference-body"></tbody>
+        </table>
+        <p class="reference-notes">
+          Labels and variables: 1-6 letters/digits, starting with a letter.
+          Values are integers from -8388608 to 8388607.
+          Comment lines start with <code>*</code> or <code>(</code>.
+          Keys: F5 run/continue · F6 pause · F10 step · Shift+F5 stop · Esc then Tab leaves the editor.
+        </p>
+      </div>
+    </details>
+  </main>
+
+  <footer class="app-footer">
+    CESIL: Computer Education in Schools Instruction Language · <a href="https://cesil.org" target="_blank" rel="noopener">cesil.org</a>
+  </footer>
+
+  <script src="cesil-lab.js"></script>
+</body>
+</html>
