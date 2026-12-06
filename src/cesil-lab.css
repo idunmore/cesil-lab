@@ -266,7 +266,16 @@ select.control { padding-right: 8px; }
   border-bottom: 1px solid var(--border);
 }
 
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.brand:hover .brand-name { text-decoration: underline; text-underline-offset: 3px; }
+.brand:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .logo {
   width: 30px;
   height: 30px;
