@@ -350,8 +350,10 @@ select.control { padding-right: 8px; }
 .panel-header .hint { font-size: 12px; color: var(--muted); }
 .panel-header .control { margin-left: auto; }
 
+.program-panel,
+.data-panel { display: flex; flex-direction: column; align-self: stretch; }
 .program-panel { grid-area: program; }
-.data-panel { grid-area: data; display: flex; flex-direction: column; align-self: stretch; }
+.data-panel { grid-area: data; }
 .state-panel { grid-area: state; align-self: stretch; }
 .console-panel { grid-area: console; }
 .trace-panel { grid-area: trace; }
@@ -383,6 +385,7 @@ select.control { padding-right: 8px; }
    ------------------------------------------------------------------------- */
 
 .editor {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   height: 440px;
@@ -577,7 +580,7 @@ textarea.code[readonly] { caret-color: transparent; }
    ------------------------------------------------------------------------- */
 
 textarea.data {
-  flex: 1;
+  flex: 1 1 auto;
   width: 100%;
   min-height: 160px;
   height: 440px;
