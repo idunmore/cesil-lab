@@ -1,0 +1,11 @@
+{
+  "name": "cesil-lab",
+  "version": "0.1.0",
+  "description": "Write, run and explore CESIL programs in a browser",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test tests/",
+    "build": "./build.sh"
+  }
+}
