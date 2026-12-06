@@ -553,7 +553,7 @@ textarea.code[readonly] { caret-color: transparent; }
 .tok-variable { color: var(--tok-variable); }
 .tok-label-ref { color: var(--tok-label-ref); }
 .tok-string { color: var(--tok-string); }
-.tok-comment { color: var(--tok-comment); font-style: italic; }
+.tok-comment { color: var(--tok-comment); }
 .tok-data { color: var(--tok-data); }
 .tok-error {
   color: var(--error);
