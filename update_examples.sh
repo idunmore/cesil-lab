@@ -8,6 +8,9 @@
 #   { "id": "count", "name": "Count to 10", "plus": false, "format": "text",
 #     "code": "count.ces", "data": ["1 2", "3"] }
 #
+# DATA values belong in examples.json.  If a .ces file has a "%" data section,
+# a warning is shown and the section is included as CESIL comments ("* ...").
+#
 # The generated code replaces everything between these lines in cesil-lab.js:
 #
 #   // BEGIN GENERATED EXAMPLES ...
@@ -87,6 +90,19 @@ const examples = entries.map((entry, index) => {
 
   // One array element per line; the file's final newline is not a line.
   const code = fs.readFileSync(codeFile, 'utf8').replace(/\r\n?/g, '\n').replace(/\n$/, '').split('\n');
+
+  // DATA belongs in examples.json.  A "%" data section in the .ces file is
+  // kept, but commented out so the lab doesn't load it as data as well.
+  const dataStart = code.findIndex((line) => line.startsWith('%'));
+  if (dataStart >= 0) {
+    console.warn(`update_examples.sh: warning: examples/${entry.code} has a "%" data section `
+      + `(line ${dataStart + 1}); it is included as comments.  Put DATA values in examples.json.`);
+    for (let i = dataStart; i < code.length; i++) {
+      const line = code[i];
+      const isComment = /^\s*[*(]/.test(line);
+      if (line.trim() && !isComment) code[i] = `* ${line}`;
+    }
+  }
   return { ...entry, code };
 });
 

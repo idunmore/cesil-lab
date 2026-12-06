@@ -12,6 +12,10 @@
 #
 # The EXAMPLES section of cesil-lab.js is first regenerated from examples/
 # by update_examples.sh.
+#
+# out/cesil-lab.html is then minified (HTML, inline CSS and inline JS) into
+# out/cesil-lab-minified.html using html-minifier-terser, a development
+# dependency installed with "npm install".
 
 set -euo pipefail
 
@@ -22,6 +26,7 @@ HTML="$SRC/cesil-lab.html"
 CSS="$SRC/cesil-lab.css"
 JS="$SRC/cesil-lab.js"
 OUT="$OUT_DIR/cesil-lab.html"
+MIN_OUT="$OUT_DIR/cesil-lab-minified.html"
 
 CSS_TAG='<link rel="stylesheet" href="cesil-lab.css">'
 JS_TAG='<script src="cesil-lab.js"></script>'
@@ -74,3 +79,34 @@ if grep -qE 'href="cesil-lab\.css"|src="cesil-lab\.js"' "$OUT"; then
 fi
 
 echo "Built $OUT ($(wc -c < "$OUT" | tr -d ' ') bytes)"
+
+# Minify the combined page.
+[[ -d "$ROOT/node_modules/html-minifier-terser" ]] ||
+  fail "html-minifier-terser is not installed; run: npm install"
+
+(cd "$ROOT" && node - "$OUT" "$MIN_OUT" <<'NODE'
+'use strict';
+
+const fs = require('node:fs');
+const { minify } = require('html-minifier-terser');
+
+const [input, output] = process.argv.slice(2);
+
+minify(fs.readFileSync(input, 'utf8'), {
+  collapseWhitespace: true,       // <pre> and <textarea> content is preserved
+  removeComments: true,
+  collapseBooleanAttributes: true,
+  removeRedundantAttributes: true,
+  useShortDoctype: true,
+  minifyCSS: true,                // clean-css
+  minifyJS: true,                 // terser: compress + mangle (not top-level)
+}).then((result) => {
+  fs.writeFileSync(output, result);
+}).catch((error) => {
+  console.error(`build.sh: minification failed: ${error.message}`);
+  process.exit(1);
+});
+NODE
+) || fail "minification failed"
+
+echo "Built $MIN_OUT ($(wc -c < "$MIN_OUT" | tr -d ' ') bytes)"

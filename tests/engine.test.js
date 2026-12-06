@@ -348,6 +348,35 @@ const EXPECTED_OUTPUT = {
   dice: '1 1 1 1 1 1 1 1 1 1 \n',
   input: 'ENTER A NUMBER (0 TO STOP): 21\nDOUBLED IS 42\nENTER A NUMBER (0 TO STOP): -4\nDOUBLED IS -8\n'
     + 'ENTER A NUMBER (0 TO STOP): 0\nBYE\n',
+  // RANDOM returns 0, so the hole is 7 positions away; a shot of 21 goes out
+  // of bounds, and -4 declines another game.
+  golf: [
+    'Play GOLF!',
+    '',
+    'Sink the ball in the hole WITHOUT overshooting it and going out of bounds!',
+    '',
+    'Stroke #0',
+    '',
+    'O       <',
+    '^       |',
+    '^o      |',
+    `${'#'.repeat(8)} ${'#'.repeat(71)}`,
+    '',
+    'Enter shot power: 21',
+    '',
+    '',
+    'Stroke #1',
+    '',
+    'O       <',
+    '^       |',
+    '^                     o |',
+    `${'#'.repeat(8)} ${'#'.repeat(71)}`,
+    '',
+    'You hit the ball OUT of BOUNDS!  You LOSE!!',
+    '',
+    'Play Again? (0 = Yes; any other number = No) -4',
+    '',
+  ].join('\n'),
 };
 
 for (const example of lab.EXAMPLES) {

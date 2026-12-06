@@ -417,7 +417,10 @@ select.control { padding-right: 8px; }
 .ruler-gutter { flex: none; width: var(--gutter-w); border-right: 1px solid var(--border); }
 .ruler-cols { flex: 1; overflow: hidden; }
 .ruler-inner {
+  margin: 0;
   padding-left: var(--code-pad-x);
+  font: inherit;
+  line-height: inherit;
   white-space: pre;
   opacity: 0.8;
 }

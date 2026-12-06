@@ -53,10 +53,16 @@ The built-in examples are written as plain CESIL files in `examples/`, one `.ces
 
 ### Building and testing
 
-Build the single-file page (written to `out/cesil-lab.html`):
+Install the development dependency (the [html-minifier-terser](https://www.npmjs.com/package/html-minifier-terser) minifier) once:
+
+    npm install
+
+Build the single-file pages:
 
     ./build.sh
 
-Run the engine tests (Node.js built-in test runner; nothing to install):
+This writes `out/cesil-lab.html` (readable) and `out/cesil-lab-minified.html` (HTML, CSS and JavaScript minified from `out/cesil-lab.html`).  Either can be deployed on its own.
+
+Run the engine tests (Node.js built-in test runner):
 
     npm test

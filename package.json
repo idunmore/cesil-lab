@@ -7,5 +7,8 @@
   "scripts": {
     "test": "node --test tests/",
     "build": "./build.sh"
+  },
+  "devDependencies": {
+    "html-minifier-terser": "^7.2.0"
   }
 }
