@@ -1,2 +1,8 @@
 # MacOS Folder Attributes
 .DS_Store
+
+# Reference Material
+ref/
+
+# Build Ouputs
+out/
