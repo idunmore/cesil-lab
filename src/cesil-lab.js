@@ -1362,10 +1362,8 @@ class CesilLab {
       this.settings.plus = example.plus;
       this.settings.format = example.format;
     }
-    if (!this.settings.theme) {
-      const dark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
-      this.settings.theme = dark ? 'dark' : 'light';
-    }
+    // Dark is the default until the user picks a theme.
+    if (!this.settings.theme) this.settings.theme = 'dark';
   }
 
   save() {
